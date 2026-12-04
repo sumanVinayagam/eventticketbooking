@@ -1,1 +1,132 @@
 
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BookMyShowcase</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+            text-align: center;
+        }
+
+        .box {
+            background-color: white;
+            width: 350px;
+            margin: 60px auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input, select, button {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+        }
+
+        button {
+            background-color: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box" id="booking">
+
+        <h2>BookMyShowcase</h2>
+        <h3>Event Ticket Booking</h3>
+
+        <form onsubmit="bookTicket(event)">
+
+            <input type="text" id="name"
+            placeholder="Enter your name" required>
+
+            <select id="event" onchange="calculateCost()">
+                <option value="500">Music Concert - ₹500</option>
+                <option value="300">Movie Show - ₹300</option>
+                <option value="200">Dance Show - ₹200</option>
+                <option value="400">Comedy Show - ₹400</option>
+            </select>
+
+            <input type="number" id="tickets"
+            placeholder="Number of tickets"
+            min="1" value="1" oninput="calculateCost()" required>
+
+            <h3 id="total">Total Cost: ₹500</h3>
+
+            <button type="submit">Book Tickets</button>
+
+        </form>
+
+    </div>
+
+
+    <div class="box" id="confirmation" style="display:none;">
+
+        <h2>Booking Successful!</h2>
+
+        <h3>Thank You for Booking!</h3>
+
+        <p id="details"></p>
+
+        <button onclick="goBack()">Book Another Ticket</button>
+
+    </div>
+
+
+    <script>
+
+        function calculateCost() {
+
+            var price = document.getElementById("event").value;
+
+            var tickets = document.getElementById("tickets").value;
+
+            var total = price * tickets;
+
+            document.getElementById("total").innerHTML =
+            "Total Cost: ₹" + total;
+        }
+
+
+        function bookTicket(event) {
+
+            event.preventDefault();
+
+            var name = document.getElementById("name").value;
+
+            var eventType = document.getElementById("event").selectedOptions[0].text;
+
+            var tickets = document.getElementById("tickets").value;
+
+            var total = document.getElementById("event").value * tickets;
+
+            document.getElementById("booking").style.display = "none";
+
+            document.getElementById("confirmation").style.display = "block";
+
+            document.getElementById("details").innerHTML =
+                "Name: " + name + "<br><br>" +
+                "Event: " + eventType + "<br><br>" +
+                "Tickets: " + tickets + "<br><br>" +
+                "Total Cost: ₹" + total;
+        }
+
+
+        function goBack() {
+
+            document.getElementById("confirmation").style.display = "none";
+
+            document.getElementById("booking").style.display = "block";
+
+        }
+
+    </script>
+
+</body>
+</html>
